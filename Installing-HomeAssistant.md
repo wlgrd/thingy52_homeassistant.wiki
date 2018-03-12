@@ -3,6 +3,14 @@ HA will run in a python virtual environment, on vanilla rPi Jessie.
     sudo apt-get update
     sudo apt-get upgrade -y
 
+Try to build python 3.5.3 
+    wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
+    tar -xvf Python-3.5.2.tar.xz
+    cd Python-3.5.2
+    ./configure
+    make
+    make altinstall
+
 (https://gist.github.com/jaydenkieran/75b2bbc32b5b70c4fdfb161ecdb6daa2)
 Debian Jessie does not come with the correct Python version out of the box, and instead comes with Python 2. To be able to install Python 3(.5), we have a few options. We could build and install from source, but as per Debian's website, we shouldn't do this. Instead, we will use pyenv, a tool that allows users to switch Python versions easily without breaking their system.
 
