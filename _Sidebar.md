@@ -1,1 +1,1 @@
-asdasd
+This is, in fact, a sidebar
