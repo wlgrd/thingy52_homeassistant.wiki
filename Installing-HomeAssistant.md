@@ -1,5 +1,2 @@
-I decided to run with a Docker container for this project, so this will run through all the steps necessary.
+HA will run in a python virtual environment, on vanilla rPi Jessie. 
 
-* Installing docker
-* Creating a container
-* Installing HA the container
