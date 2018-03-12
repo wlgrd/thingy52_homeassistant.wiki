@@ -4,6 +4,7 @@ HA will run in a python virtual environment, on vanilla rPi Jessie.
     sudo apt-get upgrade -y
 
 Try to build python 3.5.3 
+
     wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
     tar -xvf Python-3.5.2.tar.xz
     cd Python-3.5.2
