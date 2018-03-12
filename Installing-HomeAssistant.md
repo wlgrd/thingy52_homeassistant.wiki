@@ -3,14 +3,38 @@ HA will run in a python virtual environment, on vanilla rPi Jessie.
     sudo apt-get update
     sudo apt-get upgrade -y
 
-Try to build python 3.5.3 
+Since Home Assistant now requires Python >= 3.5.3, we download, compile and install it.
 
-    wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
-    tar -xvf Python-3.5.2.tar.xz
-    cd Python-3.5.2
+    wget https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tar.xz
+    tar -xvf Python-3.5.3.tar.xz
+    cd Python-3.5.3
     ./configure
     make
     make altinstall
+
+Now that Python is installed, we add a new user named homeassistant, create some directories and gives the right permissions
+
+    sudo useradd -rm homeassistant
+    cd /srv
+    sudo mkdir homeassistant
+    sudo chown homeassistant:homeassistant homeassistant
+
+Now we change to the `homeassistant` user, and start /bin/bash as the shell
+
+    sudo su -s /bin/bash homeassistant
+    cd /srv/homeassistant
+
+Here we create a new virtual environment. Since pip is a a bit messed up, for reasons, we create the venv without pip and install it properly
+
+    python3 -m venv --without-pip .
+    source bin/activate
+    curl https://bootstrap.pypa.io/get-pip.py | python3
+    deactivate
+    source venvdir/bin/activate
+    python3 -m pip install --upgrade homeassistant
+
+
+***
 
 (https://gist.github.com/jaydenkieran/75b2bbc32b5b70c4fdfb161ecdb6daa2)
 Debian Jessie does not come with the correct Python version out of the box, and instead comes with Python 2. To be able to install Python 3(.5), we have a few options. We could build and install from source, but as per Debian's website, we shouldn't do this. Instead, we will use pyenv, a tool that allows users to switch Python versions easily without breaking their system.
@@ -37,21 +61,3 @@ Install 3.5.3 and set as global
 
     pyenv install 3.5.3
     pyenv global 3.5.3
-
-    sudo useradd -rm homeassistant
-    cd /srv
-    sudo mkdir homeassistant
-    sudo chown homeassistant:homeassistant homeassistant
-
-    sudo su -s /bin/bash homeassistant
-    cd /srv/homeassistant
-    python3 -m venv --without-pip .
-    source bin/activate
-    curl https://bootstrap.pypa.io/get-pip.py | python
-    deactivate
-    source venvdir/bin/activate
-    python3 -m pip install --upgrade homeassistant
-    # Fails, as HA nor requires python >=3.5.3
-
-`$ python3 -m pip install wheel`
-`$ pip3 install homeassistant`
