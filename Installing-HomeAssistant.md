@@ -1,9 +1,20 @@
-HA will run in a python virtual environment, on vanilla rPi Jessie. 
+HA will run in a python virtual environment, on vanilla rPi Jessie.
 
     sudo apt-get update
     sudo apt-get upgrade -y
 
-Since Home Assistant now requires Python >= 3.5.3, we download, compile and install it.
+Note: Since Home Assistant now requires Python >= 3.5.3, we download, if you are using the rPi with Debian Jessie, you need to either compile from source, or upgrade to the stretch distribution to have an up to date Python 3.5.
+
+1. Upgrade
+
+Open /etc/apt/sources.list and change the first line from `jessie` to `stretch`
+
+    sudo nano /etc/apt/source.list
+    <make change>
+    sudo apt-get update
+    sudo apt-get dist-upgrade
+
+2. Compile and install it.
 
     wget https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tar.xz
     tar -xvf Python-3.5.3.tar.xz
